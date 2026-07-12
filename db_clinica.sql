@@ -13,7 +13,7 @@ CREATE TABLE `agenda` (
   `descricao` text,
   `data_criacao` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `status` varchar(20) DEFAULT 'Agendado'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Despejando dados para a tabela `agenda`
 
@@ -35,7 +35,7 @@ CREATE TABLE `auditoria` (
   `ip_origem` varchar(45) NOT NULL,
   `data_hora` datetime DEFAULT CURRENT_TIMESTAMP,
   `data_registro` datetime DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Despejando dados para a tabela `auditoria`
 INSERT INTO `auditoria` (`id`, `usuario_id`, `acao`, `detalhes`, `ip_origem`, `data_hora`, `data_registro`) VALUES
@@ -103,7 +103,7 @@ CREATE TABLE `categorias_sono` (
   `id` int NOT NULL,
   `nome_categoria` varchar(100) NOT NULL,
   `limite_aceitavel` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
 -- Despejando dados para a tabela `categorias_sono`
@@ -127,7 +127,7 @@ CREATE TABLE `notificacoes` (
   `mensagem` text NOT NULL,
   `lida` tinyint(1) DEFAULT '0',
   `data_hora` datetime DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
 -- Despejando dados para a tabela `notificacoes`
@@ -143,7 +143,7 @@ CREATE TABLE `perguntas_sono` (
   `numero_item` int NOT NULL,
   `texto_pergunta` text NOT NULL,
   `categoria_id` int DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
 -- Despejando dados para a tabela `perguntas_sono`
@@ -161,7 +161,7 @@ CREATE TABLE `prontuarios` (
   `profissional_id` int NOT NULL,
   `anotacao` text NOT NULL,
   `data_registro` datetime DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Despejando dados para a tabela `prontuarios`
 
@@ -177,7 +177,7 @@ CREATE TABLE `recuperacao_senha` (
   `expira_em` datetime NOT NULL,
   `usado` tinyint(1) DEFAULT '0',
   `data_solicitacao` datetime DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Estrutura para tabela `relatorios_compartilhados`
 CREATE TABLE `relatorios_compartilhados` (
@@ -188,7 +188,7 @@ CREATE TABLE `relatorios_compartilhados` (
   `tipo_relatorio` varchar(50) DEFAULT 'Individual',
   `data_envio` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `lido` tinyint(1) NOT NULL DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Despejando dados para a tabela `relatorios_compartilhados`
 INSERT INTO `relatorios_compartilhados` (`id`, `remetente_id`, `destinatario_id`, `paciente_id`, `tipo_relatorio`, `data_envio`, `lido`) VALUES
@@ -210,7 +210,7 @@ CREATE TABLE `respostas_questionarios` (
   `escore_hs` int NOT NULL,
   `data_envio` datetime NOT NULL,
   `horario` time DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Despejando dados para a tabela `respostas_questionarios`
 INSERT INTO `respostas_questionarios` (`id`, `usuario_id`, `escore_total`, `escore_dims`, `escore_drs`, `escore_dd`, `escore_dtsv`, `escore_sed`, `escore_hs`, `data_envio`, `horario`) VALUES
@@ -237,7 +237,7 @@ CREATE TABLE `sessoes_ativas` (
   `navegador` varchar(255) NOT NULL,
   `data_inicio` datetime DEFAULT CURRENT_TIMESTAMP,
   `ultima_atividade` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Despejando dados para a tabela `sessoes_ativas`
 INSERT INTO `sessoes_ativas` (`id`, `usuario_id`, `token_sessao`, `ip`, `navegador`, `data_inicio`, `ultima_atividade`) VALUES
@@ -283,7 +283,7 @@ CREATE TABLE `usuarios` (
   `ultimo_login` datetime DEFAULT NULL,
   `token_recuperacao` varchar(255) DEFAULT NULL,
   `expiracao_token` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
 -- Despejando dados para a tabela `usuarios`

@@ -1,7 +1,7 @@
 <?php
 $host = "localhost";
 $usuario = "root";
-$senha = "5773055";
+$senha = ""; // A senha fica vazia para o padrão do XAMPP
 $banco = "db_clinica";
 
 $conn = new mysqli($host, $usuario, $senha, $banco);
